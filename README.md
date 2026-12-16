@@ -1,19 +1,13 @@
-Modèle des tables  :
-plante (id pk , nom , #categorie.id , prix ,stock, seuil_alerte )
+## Le modèle des tables
 
-categorie (id pk , nom)
-
-fournisseur (id pk , nom , ville , telephone) 
-
-client (id pk , nom , ville , telephone , email )
-
-commande (id pk , date_commande , status_commande , #client_id)
-
-planet_fournisseur (#plante_id , #fournisseur_id, prix_achat  )
-
-       pk = (fournisseur_id , plante_id )
-       
-plante_commande (#plante_id , #commande_id , quantite , prix_unitaire )
-
-       pk = (commande_id , plante_id)
-
+```
+plante (id PK, nom, #categorie, prix, stock, seuil_alerte)
+categorie (id PK, nom)
+fournisseur (id PK, nom, ville, telephone)
+client (id PK, nom, ville, telephone, email)
+commande (id PK, date_commande, status_commande, #client_id)
+plante_fournisseur (#plante_id, #fournisseur_id, prix_achat)
+    PK = (fournisseur_id, plante_id)
+plante_commande (#plante_id, #commande_id, quantite, prix_unitaire)
+    PK = (commande_id, plante_id)
+```
