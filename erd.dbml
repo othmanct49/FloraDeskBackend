@@ -33,19 +33,19 @@ Enum status_list {
 Table commande {
    id int [pk , increment ]
    date_commande DATE  [not null]
-   status status_list [ not null , default: 'en_attente' ]
+   status_commande status_list [ not null , default: 'en_attente' ]
    client_id int [not null , ref: ?> client.id]
 }
-Table juanteur_fournessour {
-  plant_id int [  not null , ref : ?> plante.id]
+Table plante_fournisseur {
+  plante_id int [  not null , ref : ?> plante.id]
   fournisseur_id int [not null , ref:  > fournisseur.id]
  
-  prix_dachat decimal (8,2) [not null , check: `prix_dachat > 0` ]
+  prix_achat decimal (8,2) [not null , check: `prix_achat > 0` ]
   indexes {
-    (fournisseur_id , plant_id) [pk]
+    (fournisseur_id , plante_id) [pk]
   }
 }
-Table juanteur_commande {
+Table plante_commande {
   plante_id int [  not null , ref: ?> plante.id]
   commande_id int [not null , ref:  > commande.id ]
   quantite int [not null , check:  ` quantite > 0`]
